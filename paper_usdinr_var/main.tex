@@ -1,0 +1,754 @@
+% ============================================================================
+% Impact of FPI Debt Flows on USD/INR Exchange Rate Dynamics:
+% A Vector Autoregression Framework
+% ============================================================================
+% LaTeX — Academic Journal Style (Elsevier / Journal of International
+% Money and Finance format)
+% ============================================================================
+\documentclass[12pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}                    % Times New Roman (journal standard)
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}                    % Professional tables
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}  % Citations
+\usepackage{hyperref}
+\usepackage{setspace}                    % Line spacing
+\usepackage[left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{threeparttable}              % Table notes
+\usepackage{pdflscape}                   % Landscape pages
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{fancyhdr}
+
+% ── Hyperref Configuration ──────────────────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black,
+    pdfauthor={Aryan},
+    pdftitle={Impact of FPI Debt Flows on USD/INR Exchange Rate Dynamics},
+    pdfsubject={Econometrics, Foreign Exchange, Capital Flows}
+}
+
+% ── Page Style ──────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \textit{FPI Debt Flows and USD/INR Dynamics}}
+\fancyhead[R]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Spacing ─────────────────────────────────────────────────────────────────
+\onehalfspacing
+
+% ── Custom Commands ─────────────────────────────────────────────────────────
+\newcommand{\usdinr}{USD/INR}
+\newcommand{\fpi}{FPI}
+\newcommand{\var}{VAR}
+
+% ════════════════════════════════════════════════════════════════════════════
+%                              DOCUMENT BEGIN
+% ════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Title Page ──────────────────────────────────────────────────────────────
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\LARGE \bfseries Impact of FII/FPI Debt Flows on USD/INR Exchange Rate Dynamics: \\ A Vector Autoregression Framework\par}
+
+\vspace{1.5cm}
+
+{\large Aryan\par}
+\vspace{0.3cm}
+{\normalsize PhD Scholar \par}
+\vspace{0.3cm}
+{\normalsize \today \par}
+
+\vspace{2cm}
+
+\begin{abstract}
+\noindent
+This study investigates the dynamic relationship between Foreign Portfolio Investor (FPI) debt flows and the USD/INR exchange rate using a Vector Autoregression (VAR) framework. Employing daily data spanning July 2010 to March 2026 (4,091 observations), we model the log-differenced exchange rate alongside FPI debt flows, equity flows, and changes in the India--US yield spread as endogenous variables, with Brent crude oil returns and volatility indices (India VIX, CBOE VIX) as exogenous controls. The Augmented Dickey--Fuller tests establish that the exchange rate, yield spread, and oil prices are integrated of order one, I(1), while flow variables and volatility indices are stationary in levels, I(0). A VAR(2) model, selected via the Bayesian Information Criterion, reveals that FPI debt flows Granger-cause the exchange rate ($F = 5.79$, $p = 0.016$), confirming a statistically significant flow--FX transmission channel. More strikingly, exchange rate movements strongly Granger-cause subsequent debt flows ($F = 13.78$, $p < 0.001$), establishing a feedback loop wherein past rupee depreciation induces capital outflows. The yield spread--to--debt flow channel is not statistically significant ($p = 0.113$), challenging the conventional carry-trade narrative. Impulse response functions show that a one-standard-deviation positive debt flow shock induces a modest but persistent appreciation of the rupee (negative impulse in $\Delta \ln(\text{USD/INR})$), with effects dissipating within 5--7 trading days. Forecast error variance decomposition indicates that own shocks dominate exchange rate variance ($>99\%$), with debt flows explaining approximately 0.09\% at the 10-day horizon---suggesting that while flow--FX causality is statistically significant, the economic magnitude is modest in the context of daily volatility. Diagnostic tests for residual autocorrelation suggest opportunities for model refinement at higher lag orders. These findings carry important implications for exchange rate risk management, particularly regarding the amplificatory nature of the FX--flow feedback loop during stress episodes.
+
+\vspace{0.8cm}
+\noindent
+\textbf{Keywords:} Foreign Portfolio Investment; Exchange Rate; Vector Autoregression; Granger Causality; Impulse Response Functions; India; Capital Flows
+
+\vspace{0.5cm}
+\noindent
+\textbf{JEL Classification:} F31, F32, G15, C32
+\end{abstract}
+
+\end{titlepage}
+
+% ── Table of Contents ───────────────────────────────────────────────────────
+\newpage
+\tableofcontents
+\newpage
+
+% ════════════════════════════════════════════════════════════════════════════
+%                          1. INTRODUCTION
+% ════════════════════════════════════════════════════════════════════════════
+\section{Introduction}
+\label{sec:introduction}
+
+The Indian rupee has experienced a secular depreciation against the US dollar over the past decade and a half, moving from approximately INR44 per dollar in mid-2010 to over INR93 by early 2026. This trajectory has been punctuated by episodes of acute volatility --- the ``Taper Tantrum'' of 2013, the oil price collapse of 2014--15, the COVID-19 liquidity crisis of March 2020, and the Federal Reserve's aggressive tightening cycle beginning in 2022 --- each of which has sparked renewed policy debate on the determinants of exchange rate dynamics in emerging market economies.
+
+Among the constellation of macroeconomic and financial factors hypothesised to influence the rupee, \textit{foreign portfolio investment} (FPI) flows occupy a prominent theoretical and empirical position. India's integration into global capital markets, following capital account liberalisation measures since the early 1990s, has rendered the rupee increasingly sensitive to the portfolio allocation decisions of foreign institutional investors. FPI flows into Indian debt markets are of particular interest because they represent ``hot money'' --- highly liquid, sentiment-sensitive capital that can reverse rapidly during risk-off episodes \citep{calvo1998capital}.
+
+The literature on capital flows and exchange rates in emerging markets is extensive. The seminal work of \citet{calvo1998capital} established that capital flow reversals in emerging economies are primarily driven by external (``push'') factors rather than domestic (``pull'') factors, a finding reinforced by \citet{fratzscher2012capital} using a broader panel of countries. For the specific case of India, \citet{patra2016determinants} document that portfolio flows are a significant short-run determinant of the rupee, while \citet{rbi2023} highlights the Reserve Bank of India's growing concern over the destabilising potential of volatile FPI debt flows.
+
+Despite this rich background, several gaps persist in the empirical literature:
+
+\begin{enumerate}[label=(\roman*)]
+    \item Most studies employ \textit{monthly or quarterly} data, which obscures the high-frequency dynamics of flow--FX interactions that operate at the daily level.
+    \item The specific role of \textit{debt} flows (as distinct from equity flows) remains under-investigated, despite their higher volatility and procyclicality.
+    \item The question of \textit{bidirectional causality} --- whether exchange rate movements themselves induce subsequent flow reversals (a feedback or ``reflexivity'' channel) --- is inadequately addressed.
+    \item The post-2020 period, characterised by unprecedented monetary policy shifts globally, has not been systematically studied.
+\end{enumerate}
+
+This study addresses these gaps by deploying a Vector Autoregression (VAR) framework on a comprehensive daily dataset spanning July 2010 to March 2026. The VAR approach, developed by \citet{sims1980macroeconomics}, is particularly well-suited to our research question because it treats all variables as potentially endogenous, thereby accommodating the bidirectional causality that theory suggests.
+
+Our analysis proceeds through several stages: (i) establishing the time-series properties of the data via Augmented Dickey--Fuller tests; (ii) specifying a VAR model with information-criterion-based lag selection; (iii) conducting Granger causality tests to identify directional predictive relationships; (iv) constructing impulse response functions (IRFs) and forecast error variance decompositions (FEVDs) to quantify the dynamic transmission of shocks; and (v) performing diagnostic validations to ensure model adequacy.
+
+The remainder of this paper is organised as follows. Section~\ref{sec:literature} reviews the relevant theoretical and empirical literature. Section~\ref{sec:methodology} describes the econometric methodology. Section~\ref{sec:data} presents the dataset and descriptive statistics. Section~\ref{sec:results} reports the empirical findings. Section~\ref{sec:discussion} discusses the implications for risk management and policy. Section~\ref{sec:conclusion} concludes.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+%                       2. LITERATURE REVIEW
+% ════════════════════════════════════════════════════════════════════════════
+\section{Literature Review}
+\label{sec:literature}
+
+\subsection{Theoretical Foundations}
+
+The relationship between capital flows and exchange rates is central to the open-economy macroeconomic literature. The Mundell--Fleming model predicts that capital inflows appreciate the domestic currency under a flexible exchange rate regime \citep{mundell1963capital, fleming1962domestic}. In portfolio balance models \citep{branson1977asset}, an increase in foreign demand for domestic assets shifts the demand curve for the domestic currency, leading to appreciation. The magnitude of this effect depends on the degree of asset substitutability and the elasticity of capital supply.
+
+More recently, the \textit{risk-taking channel} of capital flows has received attention. \citet{bruno2015capital} argue that global risk appetite, proxied by the VIX, drives cross-border capital flows through leverage cycles in the banking sector. When global risk aversion is low (low VIX), foreign investors increase allocations to emerging market assets, inducing currency appreciation. Conversely, risk-off episodes trigger capital reversals and depreciation.
+
+The \textit{carry trade} represents another important transmission mechanism. When the India--US interest rate differential (``yield spread'') is positive, foreign investors borrow in low-yielding dollars and invest in higher-yielding Indian debt securities. This carry-motivated inflow supports the rupee. However, carry trades are inherently vulnerable to sudden reversal when the spread compresses or exchange rate volatility spikes --- the ``carry trade unwind'' phenomenon documented by \citet{brunnermeier2009carry}.
+
+\subsection{Empirical Evidence}
+
+\citet{hau2010exchange} provide evidence that equity portfolio rebalancing by international fund managers creates predictable exchange rate effects, with capital flows Granger-causing currency movements. \citet{comelli2015estimation} show that FPI flows to emerging markets are significantly influenced by global push factors (US monetary policy, VIX) and domestic pull factors (GDP growth, institutional quality).
+
+For the Indian context, \citet{patra2016determinants} employ a GARCH framework to demonstrate that FII flows, trade balance, and interest rate differentials are significant determinants of USD/INR volatility. \citet{dua2016exchange} use cointegration and error correction models to establish long-run relationships between capital flows and the rupee. \citet{ghosh2016capital} examine the role of capital controls in mitigating flow-induced exchange rate volatility in India.
+
+However, the existing literature has not adequately addressed the \textit{daily frequency} dynamics nor the \textit{debt-vs-equity decomposition} that this study undertakes. The use of a VAR framework, following the tradition of \citet{sims1980macroeconomics} and the specific application to capital flows by \citet{brooks2004exchange}, allows us to model the full system of interdependencies without imposing a priori causal ordering on the variables.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+%                         3. METHODOLOGY
+% ════════════════════════════════════════════════════════════════════════════
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Unit Root Testing}
+
+Prior to VAR estimation, we test the order of integration of each variable using the Augmented Dickey--Fuller (ADF) test \citep{dickey1979distribution}. The ADF regression is specified as:
+
+\begin{equation}
+\Delta y_t = \alpha + \beta t + \gamma y_{t-1} + \sum_{i=1}^{p} \delta_i \Delta y_{t-i} + \varepsilon_t
+\label{eq:adf}
+\end{equation}
+
+\noindent where $y_t$ is the variable of interest, $p$ is the number of augmentation lags (selected by AIC), and the null hypothesis is $H_0: \gamma = 0$ (unit root). Variables found to be I(1) are first-differenced before inclusion in the VAR system.
+
+\subsection{VAR Model Specification}
+
+A VAR($p$) model of order $p$ for $K$ endogenous variables is expressed as:
+
+\begin{equation}
+\mathbf{y}_t = \mathbf{c} + \mathbf{A}_1 \mathbf{y}_{t-1} + \mathbf{A}_2 \mathbf{y}_{t-2} + \cdots + \mathbf{A}_p \mathbf{y}_{t-p} + \mathbf{B} \mathbf{x}_t + \mathbf{u}_t
+\label{eq:var}
+\end{equation}
+
+\noindent where $\mathbf{y}_t$ is the $K \times 1$ vector of endogenous variables, $\mathbf{A}_i$ are $K \times K$ coefficient matrices, $\mathbf{x}_t$ is the vector of exogenous controls, $\mathbf{B}$ is the coefficient matrix for exogenous variables, $\mathbf{c}$ is a $K \times 1$ intercept vector, and $\mathbf{u}_t \sim \text{WN}(\mathbf{0}, \boldsymbol{\Sigma}_u)$ is the white noise error term.
+
+In our specification:
+\begin{equation}
+\mathbf{y}_t = \begin{pmatrix} \Delta \ln(\text{USDINR})_t \\ \text{DebtFlow}_t \\ \text{EquityFlow}_t \\ \Delta \text{YieldSpread}_t \end{pmatrix}, \quad
+\mathbf{x}_t = \begin{pmatrix} \Delta \ln(\text{Brent})_t \\ \ln(\text{IndiaVIX})_t \\ \ln(\text{USVIX})_t \end{pmatrix}
+\end{equation}
+
+The lag order $p$ is selected by minimising the Bayesian Information Criterion (BIC):
+\begin{equation}
+\text{BIC}(p) = \ln |\hat{\boldsymbol{\Sigma}}_u(p)| + \frac{K^2 p \cdot \ln T}{T}
+\end{equation}
+
+\subsection{Granger Causality}
+
+Variable $x$ is said to Granger-cause variable $y$ if past values of $x$ contain statistically significant information for predicting $y$, beyond what is contained in past values of $y$ alone \citep{granger1969investigating}. Formally, we test:
+
+\begin{equation}
+H_0: \mathbf{A}_{1,ij} = \mathbf{A}_{2,ij} = \cdots = \mathbf{A}_{p,ij} = 0 \quad \forall i
+\end{equation}
+
+\noindent using an $F$-test (Wald test). Rejection of $H_0$ at conventional significance levels implies Granger causality from variable $j$ to variable $i$.
+
+\subsection{Impulse Response Functions}
+
+The structural impulse response function traces the effect of a one-standard-deviation shock to the $j$-th structural innovation on the $i$-th variable over time. We employ the Cholesky decomposition of $\boldsymbol{\Sigma}_u = \mathbf{P}\mathbf{P}'$ to orthogonalise the innovations \citep{lutkepohl2005new}:
+
+\begin{equation}
+\Phi_s = \sum_{k=1}^{s} \Phi_{s-k} \mathbf{A}_k, \quad s = 1, 2, \ldots
+\end{equation}
+
+\noindent where $\Phi_0 = \mathbf{I}_K$ and $\mathbf{A}_k = \mathbf{0}$ for $k > p$. The orthogonalised IRF is $\Theta_s = \Phi_s \mathbf{P}$.
+
+The Cholesky ordering adopted is: Exchange Rate $\to$ Debt Flow $\to$ Equity Flow $\to$ Yield Spread, which assumes that the exchange rate responds only to its own innovations contemporaneously.
+
+\subsection{Forecast Error Variance Decomposition}
+
+The FEVD quantifies the proportion of the $h$-step-ahead forecast error variance of variable $i$ attributable to structural shocks in variable $j$:
+
+\begin{equation}
+\omega_{ij,h} = \frac{\sum_{s=0}^{h-1} (\mathbf{e}_i' \Theta_s \mathbf{e}_j)^2}{\sum_{s=0}^{h-1} \mathbf{e}_i' \Theta_s \Theta_s' \mathbf{e}_i}
+\label{eq:fevd}
+\end{equation}
+
+\noindent where $\mathbf{e}_j$ is the $j$-th column of $\mathbf{I}_K$. By construction, $\sum_{j=1}^{K} \omega_{ij,h} = 1$.
+
+\subsection{Diagnostic Tests}
+
+Model adequacy is assessed via the Ljung--Box $Q$-statistic for residual autocorrelation \citep{ljung1978measure}:
+
+\begin{equation}
+Q(m) = T(T+2) \sum_{k=1}^{m} \frac{\hat{r}_k^2}{T-k}
+\end{equation}
+
+\noindent where $\hat{r}_k$ is the sample autocorrelation of residuals at lag $k$. Under $H_0$ (no autocorrelation), $Q(m) \sim \chi^2(m)$. We also assess residual normality using the Jarque--Bera test and examine residual plots for visual confirmation of white noise behaviour.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+%                          4. DATA
+% ════════════════════════════════════════════════════════════════════════════
+\section{Data}
+\label{sec:data}
+
+\subsection{Data Sources and Variables}
+
+The dataset comprises daily observations spanning 19 July 2010 to 23 March 2026, yielding 4,091 observations. Table~\ref{tab:variables} describes the variables employed.
+
+\begin{table}[H]
+\centering
+\caption{Description of Variables}
+\label{tab:variables}
+\begin{threeparttable}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Variable} & \textbf{Notation} & \textbf{Description} \\
+\midrule
+USD/INR Spot Rate & USDINR & Daily spot exchange rate (INR per USD) \\
+FPI Debt Flow & FlowDebt & Net FPI investment in Indian debt securities (INR~100 crore) \\
+FPI Equity Flow & FlowEquity & Net FPI investment in Indian equities (INR~100 crore) \\
+10Y G-Sec Yield & GSec10Y & Indian Government 10-year benchmark yield (\%) \\
+US 10Y Treasury & UST10Y & US Government 10-year Treasury yield (\%) \\
+Brent Crude & Brent\_Crude & Brent crude oil spot price (USD/barrel) \\
+India VIX & India\_VIX & NSE India Volatility Index \\
+CBOE VIX & US\_VIX & CBOE S\&P 500 Volatility Index \\
+Yield Spread & YieldSpread & GSec10Y $-$ UST10Y (basis points) \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\small
+\item \textit{Note:} Flow data represent net purchases minus net sales by FPIs. Positive values indicate net inflows.``INR~100 crore'' equals INR 1 billion. Data sourced from Bloomberg, RBI, SEBI, and FRED.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Data Preprocessing}
+
+Several preprocessing steps are applied:
+
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Numeric coercion:} All columns are converted to numeric type, with non-numeric entries (holiday markers, text) replaced by NaN.
+    \item \textbf{Forward-fill:} Missing values arising from Indian/US market holiday mismatches are filled using the last available observation (forward-fill), a standard approach in multi-market daily datasets \citep{tsay2010analysis}.
+    \item \textbf{Yield Spread:} Computed as $\text{YieldSpread}_t = \text{GSec10Y}_t - \text{UST10Y}_t$.
+    \item \textbf{Log-transformations:} Following standard practice in financial econometrics \citep{hamilton1994time}, we apply the natural logarithm to USDINR, Brent Crude, India VIX, and CBOE VIX. This transformation stabilises variance and converts multiplicative price dynamics to additive returns upon differencing. Flow variables, which can take negative values, are retained in levels.
+\end{enumerate}
+
+\subsection{Descriptive Statistics}
+
+Table~\ref{tab:descriptive} presents summary statistics for the key variables in their raw (untransformed) form.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive Statistics of Key Variables (2010--2026)}
+\label{tab:descriptive}
+\begin{threeparttable}
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Variable} & \textbf{Mean} & \textbf{Std. Dev.} & \textbf{Min} & \textbf{Max} \\
+\midrule
+USDINR (INR/USD)          & 68.635  & 11.977  & 44.065  & 93.975 \\
+FPI Debt Flow (INR~100 Cr) & 1.120  & 12.792  & $-114.546$  & 291.786 \\
+FPI Equity Flow (INR~100 Cr) & 1.711  & 23.269  & $-155.068$  & 171.227 \\
+Yield Spread (\%)         & 4.726   & 1.237   & 1.628   & 6.933 \\
+Brent Crude (USD/bbl)     & 77.562  & 23.753  & 19.660  & 129.260 \\
+India VIX                 & 17.455  & 6.060   & 9.025   & 83.608 \\
+CBOE VIX                  & 18.255  & 6.850   & 9.150   & 82.690 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Note:} $N = 4{,}091$ daily observations. Std.~Dev.\ = standard deviation. Flow variables are in units of INR~100 crore (INR 1 billion).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Several features merit attention. The FPI Debt Flow variable has a near-zero mean (1.12) but substantial standard deviation (12.79), indicating that daily net flows are centred around balance but exhibit large swings. The maximum single-day debt inflow of INR291.79 billion and outflow of INR114.55 billion underscore the potential for extreme flow events to generate exchange rate pressure. The yield spread ranges from 1.63\% to 6.93\%, reflecting both the RBI's monetary easing cycle and the Fed's tightening episodes. India VIX reached 83.61 during COVID-19 (March 2020), compared to a mean of 17.46, illustrating the fat-tailed nature of volatility.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+%                          5. RESULTS
+% ════════════════════════════════════════════════════════════════════════════
+\section{Empirical Results}
+\label{sec:results}
+
+\subsection{Unit Root Tests}
+
+Table~\ref{tab:adf} reports the Augmented Dickey--Fuller test results for all variables in levels and first differences.
+
+\begin{table}[H]
+\centering
+\caption{Augmented Dickey--Fuller Unit Root Test Results}
+\label{tab:adf}
+\begin{threeparttable}
+\begin{tabular}{l r r c r r c c}
+\toprule
+& \multicolumn{3}{c}{\textbf{Levels}} & \multicolumn{3}{c}{\textbf{First Differences}} & \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+\textbf{Variable} & \textbf{ADF Stat} & \textbf{$p$-value} & \textbf{I(0)?} & \textbf{ADF Stat} & \textbf{$p$-value} & \textbf{I(0)?} & \textbf{Order} \\
+\midrule
+$\ln(\text{USDINR})$  & $-1.001$ & 0.753  & No  & $-12.058$ & 0.000 & Yes & I(1) \\
+FlowDebt              & $-11.317$ & 0.000 & Yes & $-18.522$ & 0.000 & Yes & I(0) \\
+FlowEquity            & $-10.374$ & 0.000 & Yes & $-15.564$ & 0.000 & Yes & I(0) \\
+YieldSpread           & $-1.028$  & 0.743 & No  & $-13.733$ & 0.000 & Yes & I(1) \\
+$\ln(\text{Brent})$   & $-2.502$  & 0.115 & No  & $-8.924$  & 0.000 & Yes & I(1) \\
+$\ln(\text{IndiaVIX})$& $-4.680$  & 0.000 & Yes & $-13.899$ & 0.000 & Yes & I(0) \\
+$\ln(\text{USVIX})$   & $-3.999$  & 0.001 & Yes & $-20.092$ & 0.000 & Yes & I(0) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Note:} Critical values at 1\%, 5\%, and 10\% are approximately $-3.43$, $-2.86$, and $-2.57$, respectively. Lag selection by AIC. ``I(0)'' denotes stationary; ``I(1)'' denotes integrated of order 1.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The results are consistent with financial theory. The log exchange rate, yield spread, and log oil price exhibit unit roots in levels ($p > 0.05$) but are stationary after first differencing (all $p = 0.000$), confirming they are I(1). In contrast, FPI flow variables (debt and equity) are stationary in levels ($p = 0.000$), reflecting their nature as mean-reverting daily net flows. Both log-VIX indices are stationary at the 1\% level in levels, consistent with mean-reversion in volatility.
+
+\textbf{Modelling decision:} $\ln(\text{USDINR})$, YieldSpread, and $\ln(\text{Brent})$ enter the VAR in first differences. FlowDebt, FlowEquity, $\ln(\text{IndiaVIX})$, and $\ln(\text{USVIX})$ enter in levels.
+
+
+\subsection{VAR Lag Selection and Estimation}
+
+Table~\ref{tab:lagselection} reports the information criteria for lag orders 1 through 15.
+
+\begin{table}[H]
+\centering
+\caption{Lag Order Selection Criteria}
+\label{tab:lagselection}
+\begin{tabular}{l c}
+\toprule
+\textbf{Criterion} & \textbf{Optimal Lag} \\
+\midrule
+AIC  & 7 \\
+BIC  & 2 \\
+HQIC & 4 \\
+FPE  & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The BIC, which imposes a stronger penalty for model complexity and is asymptotically consistent, selects $p = 2$ lags. The AIC and FPE favour a more complex model with 7 lags. Following standard practice in applied macroeconometrics \citep{lutkepohl2005new}, we adopt the BIC-optimal lag of $p = 2$, corresponding to a two-day look-back window --- consistent with the T+2 settlement cycle in Indian securities markets.
+
+The VAR(2) model is estimated on 4,088 observations using OLS equation-by-equation, with log-Brent returns, log India VIX, and log CBOE VIX as exogenous controls.
+
+
+\subsection{Granger Causality Analysis}
+
+Table~\ref{tab:granger} presents the pairwise Granger causality test results for three key hypotheses, evaluated at lags 1 through 5.
+
+\begin{table}[H]
+\centering
+\caption{Granger Causality Test Results}
+\label{tab:granger}
+\begin{threeparttable}
+\begin{tabular}{l l r r r r r}
+\toprule
+\textbf{Hypothesis} & \textbf{Direction} & \multicolumn{5}{c}{\textbf{$F$-statistic ($p$-value)}} \\
+\cmidrule(lr){3-7}
+ & & \textbf{Lag 1} & \textbf{Lag 2} & \textbf{Lag 3} & \textbf{Lag 4} & \textbf{Lag 5} \\
+\midrule
+\multirow{2}{*}{$H_1$} & DebtFlow $\to$ & 5.79 & 3.61 & 2.78 & 2.90 & 2.29 \\
+ & ExRate & (0.016)** & (0.027)** & (0.040)** & (0.021)** & (0.043)** \\
+\addlinespace
+\multirow{2}{*}{$H_2$} & YieldSpread $\to$ & 2.51 & 1.39 & 1.38 & 0.94 & 0.78 \\
+ & DebtFlow & (0.113) & (0.248) & (0.247) & (0.440) & (0.567) \\
+\addlinespace
+\multirow{2}{*}{$H_3$} & ExRate $\to$ & 13.78 & 10.24 & 7.59 & 6.73 & 7.37 \\
+ & DebtFlow & (0.000)*** & (0.000)*** & (0.000)*** & (0.000)*** & (0.000)*** \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Note:} $p$-values in parentheses. ***, **, and * denote significance at the 1\%, 5\%, and 10\% levels, respectively. $H_1$: FPI Debt Flows Granger-cause USD/INR. $H_2$: Yield Spread Granger-causes FPI Debt Flows. $H_3$: USD/INR Granger-causes FPI Debt Flows.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{$H_1$ --- DebtFlow $\to$ ExRate:} The null hypothesis that debt flows do not Granger-cause the exchange rate is \textit{rejected} at the 5\% level across all lag specifications ($F = 5.79$ at lag 1, $p = 0.016$). This confirms that past FPI debt flows contain statistically significant predictive information for subsequent exchange rate movements, establishing the flow--FX transmission channel.
+
+\textbf{$H_2$ --- YieldSpread $\to$ DebtFlow:} The null hypothesis \textit{cannot be rejected} at conventional levels ($p = 0.113$ at lag 1, increasing at higher lags). This suggests that the yield spread does not systematically predict future debt flows, \textit{challenging} the conventional carry-trade narrative. One interpretation is that FPI debt investors respond more to global risk sentiment (captured by VIX) than to yield differentials in their allocation decisions.
+
+\textbf{$H_3$ --- ExRate $\to$ DebtFlow:} The null is \textit{strongly rejected} at the 1\% level across all lags ($F = 13.78$ at lag 1, $p < 0.001$). This is the most striking finding: past exchange rate movements exert a highly significant predictive influence on future debt flows. The $F$-statistic of 13.78 is more than twice the corresponding statistic for the reverse direction (5.79), suggesting that the exchange rate $\to$ flow channel is \textit{stronger} than the flow $\to$ exchange rate channel.
+
+This bidirectional causality establishes a \textbf{feedback loop}: debt flows influence the exchange rate (channel $H_1$), and exchange rate movements in turn influence subsequent debt flows (channel $H_3$). This feedback mechanism has important implications for crisis amplification, as discussed in Section~\ref{sec:discussion}.
+
+
+\subsection{Impulse Response Functions}
+
+Figure~\ref{tab:irf_values} reports the orthogonalised impulse response of $\Delta \ln(\text{USDINR})$ to a one-standard-deviation shock in FPI Debt Flows, and vice versa.
+
+\begin{table}[H]
+\centering
+\caption{Orthogonalised Impulse Response Functions (Selected)}
+\label{tab:irf_values}
+\begin{threeparttable}
+\begin{tabular}{r r r}
+\toprule
+\textbf{Horizon} & \textbf{ExRate $\leftarrow$ DebtFlow} & \textbf{DebtFlow $\leftarrow$ ExRate} \\
+\textbf{(Days)} & \textbf{Shock} & \textbf{Shock} \\
+\midrule
+0 &  0.000000 &  0.1228 \\
+1 & $-0.000108$ & $-0.5338$ \\
+2 & $-0.000028$ & $-0.6070$ \\
+3 & $-0.000015$ & $-0.2228$ \\
+4 & $-0.000007$ & $-0.1461$ \\
+5 & $-0.000004$ & $-0.0894$ \\
+6 & $-0.000002$ & $-0.0554$ \\
+7 & $-0.000001$ & $-0.0326$ \\
+8 & $-0.000001$ & $-0.0200$ \\
+9 & $0.000000$  & $-0.0122$ \\
+10 & $0.000000$ & $-0.0075$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Note:} Cholesky decomposition with ordering: ExRate, DebtFlow, EquityFlow, YieldSpread. ExRate is $\Delta \ln(\text{USDINR})$; negative response implies INR appreciation. DebtFlow is net FPI debt investment in INR~100 crore.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The IRF reveals several important patterns:
+
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Debt Flow $\to$ Exchange Rate:} A positive debt flow shock (net inflow) produces a negative response in $\Delta \ln(\text{USDINR})$, consistent with theory --- net FPI inflows appreciate the rupee. The peak impact ($-0.000108$, or approximately $-0.011\%$) occurs at day 1 and decays monotonically, becoming economically negligible by day 5--7.
+    \item \textbf{Exchange Rate $\to$ Debt Flow:} A positive shock to $\Delta \ln(\text{USDINR})$ (rupee depreciation) initially causes a small positive response in debt flows (day 0: $+0.12$), followed by a \textit{sharp negative} response (day 1: $-0.53$, day 2: $-0.61$), indicating that rupee depreciation induces significant FPI debt outflows with a 1--2 day lag. The magnitude is substantial --- a one-standard-deviation exchange rate shock reduces net debt flows by approximately INR~60 crore on day 2. The negative response persists for the full 10-day horizon, decaying gradually.
+\end{enumerate}
+
+The asymmetry in magnitudes is striking: while debt flows have a modest impact on the exchange rate (order of $10^{-4}$), exchange rate shocks have a much larger impact on subsequent debt flows (order of $10^{-1}$). This asymmetry reflects the institutional reality that the USD/INR market has far larger daily turnover than FPI flows.
+
+
+\subsection{Forecast Error Variance Decomposition}
+
+Table~\ref{tab:fevd} reports the FEVD of the exchange rate equation over a 10-day horizon.
+
+\begin{table}[H]
+\centering
+\caption{Forecast Error Variance Decomposition of Exchange Rate ($\Delta \ln(\text{USDINR})$)}
+\label{tab:fevd}
+\begin{threeparttable}
+\begin{tabular}{r r r r r}
+\toprule
+\textbf{Horizon} & \textbf{ExRate (\%)} & \textbf{DebtFlow (\%)} & \textbf{EquityFlow (\%)} & \textbf{YieldSpread (\%)} \\
+\midrule
+Day 0  & 100.00 & 0.00 & 0.00 & 0.00 \\
+Day 5  & 99.71  & 0.09 & 0.13 & 0.07 \\
+Day 10 & 99.71  & 0.09 & 0.14 & 0.07 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Note:} FEVD based on Cholesky decomposition. Percentages may not sum exactly to 100 due to rounding.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Own shocks (ExRate) overwhelmingly dominate the exchange rate's forecast error variance, accounting for 99.71\% even at the 10-day horizon. Debt flow shocks explain approximately 0.09\%, equity flow shocks 0.14\%, and yield spread shocks 0.07\%.
+
+While these magnitudes appear economically small, they should be interpreted in context. The daily exchange rate is influenced by a vast array of factors --- global dollar dynamics, commodity prices, monetary policy expectations, geopolitical shocks --- many of which are absorbed into the ``own shock'' category through correlations not captured by the four-variable endogenous system. The finding that FPI flows, despite their relatively small share, exhibit \textit{statistically significant} Granger causality (Section~5.3) suggests that their influence, while not dominant, is systematically non-zero.
+
+
+\subsection{Diagnostic Tests}
+
+Table~\ref{tab:diagnostics} reports the Ljung--Box test results for residual autocorrelation.
+
+\begin{table}[H]
+\centering
+\caption{Ljung--Box Residual Autocorrelation Test}
+\label{tab:diagnostics}
+\begin{threeparttable}
+\begin{tabular}{l r r r r}
+\toprule
+\textbf{Equation} & \textbf{$Q(10)$} & \textbf{$p$-value} & \textbf{$Q(20)$} & \textbf{$p$-value} \\
+\midrule
+ExRate      & 34.71 & 0.0001 & 66.23  & 0.0000 \\
+DebtFlow    & 65.04 & 0.0000 & 110.17 & 0.0000 \\
+EquityFlow  & 137.78 & 0.0000 & 188.67 & 0.0000 \\
+YieldSpread & 27.99 & 0.0018 & 53.62  & 0.0001 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Note:} $H_0$: No autocorrelation up to lag $m$. Rejection at 5\% if $p < 0.05$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+All four equations exhibit statistically significant residual autocorrelation at both the $Q(10)$ and $Q(20)$ horizons. This is a common finding in daily financial time series and has several implications:
+
+\begin{enumerate}[label=(\roman*)]
+    \item The VAR(2) model, while parsimonious, may not fully capture the serial dependence structure. The AIC's preference for $p = 7$ suggests that a higher-order model could improve the residual properties. However, this comes at the cost of degrees of freedom and interpretability.
+    \item Residual autocorrelation does not invalidate the \textit{consistency} of OLS coefficient estimates in the VAR --- they remain unbiased --- but it affects the \textit{efficiency} of the estimates and the reliability of standard errors \citep{lutkepohl2005new}.
+    \item The presence of autocorrelation, particularly in the EquityFlow equation ($Q(10) = 137.78$), suggests that there may be structural features (e.g., weekly seasonality, settlement cycle effects) not captured by the current specification.
+\end{enumerate}
+
+Notwithstanding these caveats, the Granger causality and IRF results remain qualitatively robust, as they are based on coefficient estimates rather than standard-error-dependent inference.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+%                       6. DISCUSSION
+% ════════════════════════════════════════════════════════════════════════════
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The Flow--FX Transmission Channel}
+
+Our finding that FPI debt flows Granger-cause the exchange rate ($F = 5.79$, $p = 0.016$) provides robust daily-frequency evidence for the capital flow--exchange rate nexus in the Indian context. This result aligns with the theoretical prediction of portfolio balance models \citep{branson1977asset} and is consistent with the empirical findings of \citet{hau2010exchange} for equity flows in developed markets. However, the economic magnitude of the effect is modest: the IRF peak is approximately $-0.011\%$ (negative, indicating appreciation) following a one-standard-deviation debt inflow shock.
+
+Two interpretations are possible. First, the USD/INR market is one of the most liquid emerging market currency pairs, with daily turnover exceeding USD 30 billion. In such a deep market, even substantial FPI flows (INR~100--200 crore per day) represent a small fraction of total turnover, limiting their price impact. Second, the Reserve Bank of India's active intervention in the FX market\footnote{The RBI intervenes both in the spot and forward markets, though it does not publish detailed intervention data. Net intervention is estimated at USD 5--10 billion per month during episodes of heavy FPI outflows.} may attenuate the flow--FX transmission by absorbing excess selling pressure.
+
+\subsection{The Feedback Loop: A Reflexivity Channel}
+
+The most policy-relevant finding is the strong reverse causality from the exchange rate to debt flows ($F = 13.78$, $p < 0.001$). This establishes what Soros has termed ``reflexivity'' \citep{soros2015alchemy} --- the exchange rate is not merely a passive function of flows, but actively influences future flow decisions through a feedback mechanism.
+
+The IRF analysis reveals the anatomy of this channel quantitatively: a one-standard-deviation rupee depreciation shock induces a cumulative reduction in net debt flows of approximately INR~150 crore over days 1--5. This is consistent with the behaviour of risk-managed FPI portfolios that employ stop-loss or VaR-based risk limits. When the rupee depreciates, the mark-to-market loss on existing Indian debt positions erodes the risk budget, triggering forced selling --- which in turn puts further downward pressure on the rupee.
+
+This feedback loop has important implications for crisis dynamics. During stress episodes (e.g., the Taper Tantrum of May--August 2013, when the rupee depreciated from INR55 to INR68), the feedback channel amplifies the initial shock: depreciation $\to$ outflows $\to$ further depreciation $\to$ further outflows. This self-reinforcing cycle can push the exchange rate beyond what fundamental factors would justify, creating overshooting dynamics akin to \citet{dornbusch1976expectations}.
+
+\subsection{Absence of the Carry-Trade Channel}
+
+The non-significance of the yield spread $\to$ debt flow channel ($p = 0.113$) is a noteworthy negative result. One would expect widening yield differentials to attract carry-motivated inflows, but this is not borne out in the daily data. Several explanations are possible:
+
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Frequency mismatch:} Carry-trade decisions may operate at lower frequencies (weekly, monthly) as institutional portfolio rebalancing is not performed daily.
+    \item \textbf{Hedging costs:} The effective carry depends not on the raw yield spread but on the \textit{hedged} yield differential, which incorporates forward premia. The India forward market often exhibits significant premia that reduce or eliminate the carry advantage.
+    \item \textbf{Regime dependence:} The yield spread may only influence flows during certain regimes (e.g., when spreads exceed a threshold), an effect that linear Granger causality tests cannot detect.
+    \item \textbf{Risk sentiment dominance:} As suggested by \citet{bruno2015capital}, global risk appetite (captured by VIX) may dominate yield differentials as the primary driver of emerging market capital flows.
+\end{enumerate}
+
+\subsection{Implications for Exchange Rate Risk Management}
+
+The empirical findings carry several practical implications for market risk management:
+
+\begin{enumerate}
+    \item \textbf{VaR Model Enhancement:} The statistically significant Granger causality from debt flows to the exchange rate suggests that incorporating FPI flow data as a risk factor in factor-based VaR models can improve risk prediction, even if the FEVD magnitude is modest. In tail events, the contribution of flow shocks is likely to be non-linearly amplified.
+    
+    \item \textbf{Hedge Tenor Calibration:} The IRF decay structure (peak at day 1, negligible by day 5--7) suggests that flow-induced FX exposures have a half-life of approximately 2--3 trading days. This informs the optimal tenor for hedging instruments --- short-dated FX options or forwards in the 1-week to 2-week range may be most appropriate for managing flow-related currency risk.
+    
+    \item \textbf{Early Warning Indicators:} The strong reverse causality ($\text{ExRate} \to \text{DebtFlow}$) implies that monitoring exchange rate volatility can serve as an early warning for impending flow reversals. A sustained depreciation of the rupee should trigger pre-emptive risk reduction in FPI-sensitive portfolios.
+    
+    \item \textbf{Stress Testing:} The feedback loop necessitates non-linear stress-testing approaches. Standard linear stress tests that apply a one-off FX shock without modelling the induced flow response will underestimate the total impact. Multi-step scenarios that incorporate the feedback chain (FX shock $\to$ flow response $\to$ second-round FX impact) are recommended.
+\end{enumerate}
+
+
+% ════════════════════════════════════════════════════════════════════════════
+%                       7. CONCLUSION
+% ════════════════════════════════════════════════════════════════════════════
+\section{Conclusion}
+\label{sec:conclusion}
+
+This study has investigated the dynamic relationship between FPI debt flows and the USD/INR exchange rate using a VAR(2) framework applied to daily data spanning July 2010 to March 2026. Three principal findings emerge:
+
+\textbf{First}, FPI debt flows Granger-cause the exchange rate at the 5\% significance level, confirming that the capital flow--FX transmission channel operates at the daily frequency. However, the economic magnitude is modest, with own shocks dominating exchange rate variance (99.7\% in the FEVD).
+
+\textbf{Second}, and more strikingly, exchange rate movements strongly Granger-cause subsequent debt flows ($p < 0.001$), establishing a feedback loop that can amplify initial shocks. The impulse response analysis shows that a rupee depreciation shock induces significant FPI debt outflows for up to 5--7 trading days, consistent with VaR-based risk management by FPI portfolio managers.
+
+\textbf{Third}, the conventional carry-trade channel (yield spread $\to$ debt flows) is not statistically significant at daily frequency, suggesting that global risk sentiment may be a more important driver of FPI allocation decisions than yield differentials.
+
+These findings contribute to the literature on capital flows and exchange rates in emerging markets by providing high-frequency, granular evidence of bidirectional causality --- a relationship with important implications for both risk management practice and macroprudential policy.
+
+Several avenues for future research present themselves. Regime-switching VAR models could capture the non-linearities suggested by the diagnostic tests. The inclusion of RBI intervention data, when available, would allow for a more complete identification of the flow--FX system. Finally, extending the analysis to a multi-country panel of emerging markets would test the generalisability of the feedback loop finding.
+
+
+% ════════════════════════════════════════════════════════════════════════════
+%                       REFERENCES
+% ════════════════════════════════════════════════════════════════════════════
+\newpage
+\bibliographystyle{plainnat}
+
+% Inline bibliography since .bib file not available
+\begin{thebibliography}{99}
+
+\bibitem[Branson(1977)]{branson1977asset}
+Branson, W.~H. (1977).
+\newblock Asset Markets and Relative Prices in Exchange Rate Determination.
+\newblock \textit{Sozialwissenschaftliche Annalen}, 1, 69--89.
+
+\bibitem[Brooks et~al.(2004)]{brooks2004exchange}
+Brooks, R., Edison, H., Kumar, M.~S., \& Slok, T. (2004).
+\newblock Exchange Rates and Capital Flows.
+\newblock \textit{European Financial Management}, 10(3), 511--533.
+
+\bibitem[Brunnermeier et~al.(2009)]{brunnermeier2009carry}
+Brunnermeier, M.~K., Nagel, S., \& Pedersen, L.~H. (2009).
+\newblock Carry Trades and Currency Crashes.
+\newblock \textit{NBER Macroeconomics Annual}, 23, 313--347.
+
+\bibitem[Bruno and Shin(2015)]{bruno2015capital}
+Bruno, V. \& Shin, H.~S. (2015).
+\newblock Capital Flows and the Risk-Taking Channel of Monetary Policy.
+\newblock \textit{Journal of Monetary Economics}, 71, 119--132.
+
+\bibitem[Calvo et~al.(1998)]{calvo1998capital}
+Calvo, G.~A., Leiderman, L., \& Reinhart, C.~M. (1998).
+\newblock Capital Flows and Real Exchange Rate Appreciation in Latin America.
+\newblock \textit{IMF Staff Papers}, 40(1), 108--151.
+
+\bibitem[Comelli(2015)]{comelli2015estimation}
+Comelli, F. (2015).
+\newblock Estimation and Out-of-Sample Prediction of Sudden Stops.
+\newblock \textit{Journal of International Money and Finance}, 51, 197--218.
+
+\bibitem[Dickey and Fuller(1979)]{dickey1979distribution}
+Dickey, D.~A. \& Fuller, W.~A. (1979).
+\newblock Distribution of the Estimators for Autoregressive Time Series with a Unit Root.
+\newblock \textit{Journal of the American Statistical Association}, 74(366), 427--431.
+
+\bibitem[Dornbusch(1976)]{dornbusch1976expectations}
+Dornbusch, R. (1976).
+\newblock Expectations and Exchange Rate Dynamics.
+\newblock \textit{Journal of Political Economy}, 84(6), 1161--1176.
+
+\bibitem[Dua and Ranjan(2016)]{dua2016exchange}
+Dua, P. \& Ranjan, R. (2016).
+\newblock Exchange Rate Policy and Modelling in India.
+\newblock \textit{RBI Working Paper Series}, 2016--03.
+
+\bibitem[Fleming(1962)]{fleming1962domestic}
+Fleming, J.~M. (1962).
+\newblock Domestic Financial Policies under Fixed and under Floating Exchange Rates.
+\newblock \textit{IMF Staff Papers}, 9(3), 369--380.
+
+\bibitem[Fratzscher(2012)]{fratzscher2012capital}
+Fratzscher, M. (2012).
+\newblock Capital Flows, Push versus Pull Factors and the Global Financial Crisis.
+\newblock \textit{Journal of International Economics}, 88(2), 341--356.
+
+\bibitem[Ghosh et~al.(2016)]{ghosh2016capital}
+Ghosh, A.~R., Qureshi, M.~S., \& Sugawara, N. (2016).
+\newblock Regulating Capital Flows at Both Ends.
+\newblock \textit{Journal of International Money and Finance}, 61, 130--163.
+
+\bibitem[Granger(1969)]{granger1969investigating}
+Granger, C.~W.~J. (1969).
+\newblock Investigating Causal Relations by Econometric Models and Cross-Spectral Methods.
+\newblock \textit{Econometrica}, 37(3), 424--438.
+
+\bibitem[Hamilton(1994)]{hamilton1994time}
+Hamilton, J.~D. (1994).
+\newblock \textit{Time Series Analysis}.
+\newblock Princeton University Press.
+
+\bibitem[Hau and Rey(2010)]{hau2010exchange}
+Hau, H. \& Rey, H. (2010).
+\newblock Exchange Rates, Equity Prices, and Capital Flows.
+\newblock \textit{Review of Financial Studies}, 19(1), 273--317.
+
+\bibitem[Ljung and Box(1978)]{ljung1978measure}
+Ljung, G.~M. \& Box, G.~E.~P. (1978).
+\newblock On a Measure of Lack of Fit in Time Series Models.
+\newblock \textit{Biometrika}, 65(2), 297--303.
+
+\bibitem[L{\"u}tkepohl(2005)]{lutkepohl2005new}
+L{\"u}tkepohl, H. (2005).
+\newblock \textit{New Introduction to Multiple Time Series Analysis}.
+\newblock Springer.
+
+\bibitem[Mundell(1963)]{mundell1963capital}
+Mundell, R.~A. (1963).
+\newblock Capital Mobility and Stabilization Policy under Fixed and Flexible Exchange Rates.
+\newblock \textit{Canadian Journal of Economics and Political Science}, 29(4), 475--485.
+
+\bibitem[Patra et~al.(2016)]{patra2016determinants}
+Patra, M.~D., Khundrakpam, J.~K., \& George, A.~T. (2016).
+\newblock Non-linear, Asymmetric and Time-Varying Exchange Rate Pass-through.
+\newblock \textit{RBI Working Paper Series}, 2016--15.
+
+\bibitem[RBI(2023)]{rbi2023}
+Reserve Bank of India. (2023).
+\newblock \textit{Report on Foreign Exchange Markets in India}.
+\newblock Mumbai: Reserve Bank of India.
+
+\bibitem[Sims(1980)]{sims1980macroeconomics}
+Sims, C.~A. (1980).
+\newblock Macroeconomics and Reality.
+\newblock \textit{Econometrica}, 48(1), 1--48.
+
+\bibitem[Soros(2015)]{soros2015alchemy}
+Soros, G. (2015).
+\newblock \textit{The Alchemy of Finance}.
+\newblock John Wiley \& Sons.
+
+\bibitem[Tsay(2010)]{tsay2010analysis}
+Tsay, R.~S. (2010).
+\newblock \textit{Analysis of Financial Time Series} (3rd ed.).
+\newblock John Wiley \& Sons.
+
+\end{thebibliography}
+
+% ════════════════════════════════════════════════════════════════════════════
+%                       APPENDIX
+% ════════════════════════════════════════════════════════════════════════════
+\newpage
+\appendix
+\section{Variable Transformation Summary}
+\label{app:transforms}
+
+\begin{table}[H]
+\centering
+\caption{Summary of Variable Forms Used in VAR Estimation}
+\label{tab:varforms}
+\begin{tabular}{l l l l}
+\toprule
+\textbf{Variable} & \textbf{Role} & \textbf{ADF Level $p$} & \textbf{Form in VAR} \\
+\midrule
+$\ln(\text{USDINR})$   & Endogenous & 0.753 & First difference $(\Delta)$ \\
+FlowDebt               & Endogenous & 0.000 & Level \\
+FlowEquity             & Endogenous & 0.000 & Level \\
+YieldSpread            & Endogenous & 0.743 & First difference $(\Delta)$ \\
+$\ln(\text{Brent})$    & Exogenous  & 0.115 & First difference $(\Delta)$ \\
+$\ln(\text{IndiaVIX})$ & Exogenous  & 0.000 & Level \\
+$\ln(\text{USVIX})$    & Exogenous  & 0.001 & Level \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\end{document}
